@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# it is important to use /bin/bash, especially for the workstations grid as 
+# the old /bin/sh found on the worstations Ubuntu distribution cannot interpret
+# correctly /com/softs/initfiles/shrc
+
+# Sun's Grid Engine parameters
+# ... (see 'man qsub' for complete documentation)
+# ... job name
+#$ -N Embedder
+# ... make sure to use proper shell
+#$ -S /bin/bash
+
+
+# Environment
+source /com/softs/initfiles/shrc /com/softs
+
+# Job
+
+qlua_exec=/idiap/home/hpenedo/software/torch32/bin/bin/qlua
+lua_exec=/idiap/home/hpenedo/software/torch32/bin/bin/lua
+my_program=/idiap/home/hpenedo/source/twoplusone/embedder/embedder.lua
+
+${lua_exec} ${my_program} $@
+

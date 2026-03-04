@@ -1,0 +1,12 @@
+#!/bin/bash
+
+#$ -N norb_pose
+#$ -S /bin/bash
+#$ -M hugo.penedones@idiap.ch
+#$ -cwd
+#$ -l qm
+
+lua_exec=/idiap/home/hpenedo/software/torch64/bin/bin/lua
+my_program=/idiap/home/hpenedo/source/twoplusone/norb-baseline/embedd.lua
+
+$lua_exec $my_program  $@
